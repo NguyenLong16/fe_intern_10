@@ -121,6 +121,7 @@ const NhanVienPage = () => {
   // State Bộ lọc
   const [advancedFilters, setAdvancedFilters] = useState({
     unitName: null,  // Lọc theo tên phòng ban
+    position: null, //lọc theo chức vụ
     isActive: null,  // Lọc theo trạng thái (true/false)
   });
 
@@ -174,6 +175,10 @@ const NhanVienPage = () => {
       result = result.filter(item => item.unitName === advancedFilters.unitName);
     }
 
+    if (advancedFilters.position) {
+      result = result.filter(item => item.position === advancedFilters.position);
+    }
+
     // C. Lọc theo Trạng thái (isActive)
     if (advancedFilters.isActive !== null) {
       // advancedFilters.isActive sẽ là chuỗi "true"/"false" từ Select, cần so sánh đúng kiểu
@@ -193,6 +198,11 @@ const NhanVienPage = () => {
     return [...new Set(units)]; // Loại bỏ trùng lặp
   }, [originalData]);
 
+  const uiniquePositoin = useMemo(() => {
+    const positions = originalData.map(item => item.position).filter(Boolean);
+    return [...new Set(positions)]; // Loại bỏ trùng lặp
+  }, [originalData]);
+
 
   // --- Handlers ---
 
@@ -205,7 +215,7 @@ const NhanVienPage = () => {
   };
 
   const handleResetFilters = () => {
-    setAdvancedFilters({ unitName: null, isActive: null });
+    setAdvancedFilters({ unitName: null, position: null, isActive: null });
     setSearchText("");
     setTempSearchText("");
   };
@@ -302,6 +312,18 @@ const NhanVienPage = () => {
                 style={{ width: 200 }}
               >
                 {uniqueUnits.map(unit => (
+                  <Option key={unit} value={unit}>{unit}</Option>
+                ))}
+              </Select>
+
+              <Select
+                allowClear
+                placeholder="Lọc theo chức vụ"
+                value={advancedFilters.position}
+                onChange={(value) => handleAdvancedFilterChange('position', value)}
+                style={{ width: 200 }}
+              >
+                {uiniquePositoin.map(unit => (
                   <Option key={unit} value={unit}>{unit}</Option>
                 ))}
               </Select>
