@@ -67,7 +67,7 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   // Nếu phản hồi thành công (status 2xx), chỉ cần trả về response.
   (response) => response,
-  
+
   // Nếu có lỗi, xử lý lỗi tại đây.
   async (error) => {
     // Chỉ xử lý lỗi 401 cho API thật.
@@ -77,7 +77,7 @@ apiClient.interceptors.response.use(
       localStorage.removeItem('accessToken');
       localStorage.removeItem('refreshToken');
       localStorage.removeItem('currentUser');
-      
+
       // Chuyển hướng người dùng về trang đăng nhập.
       // Sử dụng window.location.href để tải lại trang hoàn toàn, đảm bảo mọi state cũ bị xóa.
       window.location.href = '/login';

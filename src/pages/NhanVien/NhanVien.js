@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { Table, Tag, Input, Button, Space, Modal, Form, Select, message, Row, Col } from "antd";
-import { useNavigate } from "react-router-dom"; // Import useNavigate
-import { EditOutlined, DeleteOutlined, SearchOutlined, FilterOutlined, CloseOutlined } from "@ant-design/icons";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { Table, Tag, Input, Button, Space, Modal, Select, message, Row, Col } from "antd";
+import { useNavigate } from "react-router-dom";
+import { EditOutlined, DeleteOutlined, FilterOutlined, CloseOutlined, PlusOutlined } from "@ant-design/icons";
 import {
   getAllNhanVien,
   deleteNhanVien,
@@ -9,19 +9,7 @@ import {
 
 const { Option } = Select;
 
-const COLORS = [
-  "magenta",
-  "red",
-  "volcano",
-  "orange",
-  "gold",
-  "lime",
-  "green",
-  "cyan",
-  "blue",
-  "geekblue",
-  "purple",
-];
+const COLORS = ["magenta", "red", "volcano", "orange", "gold", "lime", "green", "cyan", "blue", "geekblue", "purple"];
 
 const getColorFromText = (text = "") => {
   let hash = 0;
@@ -31,18 +19,15 @@ const getColorFromText = (text = "") => {
   return COLORS[Math.abs(hash) % COLORS.length];
 };
 
-
 /**
- * ============================================================================
- * TABLE COLUMNS DEFINITION
- * ============================================================================
+ * DEFINITION COLUMNS
  */
 const columns = (handleEdit, handleDelete) => [
   {
     title: "STT",
     key: "stt",
     render: (text, record, index) => index + 1,
-    width: 70,
+    width: 60,
     align: "center",
   },
   {
@@ -61,12 +46,11 @@ const columns = (handleEdit, handleDelete) => [
     key: "unitName",
     align: "center",
     render: (unitName) => (
-      <Tag color={getColorFromText(unitName)}>
-        {unitName || "—"}
+      <Tag color={getColorFromText(unitName || "")}>
+        {unitName || "Chưa phân loại"}
       </Tag>
     ),
   },
-
   {
     title: "Chức vụ",
     dataIndex: "position",
@@ -90,7 +74,6 @@ const columns = (handleEdit, handleDelete) => [
       return <Tag color={color}>{text}</Tag>;
     },
   },
-
   {
     title: "Hành động",
     key: "action",
@@ -118,63 +101,113 @@ const columns = (handleEdit, handleDelete) => [
   },
 ];
 
-
-/**
- * ============================================================================
- * COMPONENT: NhanVienPage
- * ============================================================================
- */
 const NhanVienPage = () => {
-  const navigate = useNavigate(); // Initialize navigate
-  const [data, setData] = useState([]);
+  const navigate = useNavigate();
+
+  // Dữ liệu gốc từ API
+  const [originalData, setOriginalData] = useState([]);
+  // Dữ liệu hiển thị (đã qua lọc/tìm kiếm)
+  const [displayData, setDisplayData] = useState([]);
+
   const [loading, setLoading] = useState(false);
+
+  // State UI
   const [showFilterBar, setShowFilterBar] = useState(false);
-  const [searchText, setSearchText] = useState("");
+
+  // State Tìm kiếm
+  const [tempSearchText, setTempSearchText] = useState(""); // Text đang gõ
+  const [searchText, setSearchText] = useState(""); // Text đã Enter để tìm
+
+  // State Bộ lọc
   const [advancedFilters, setAdvancedFilters] = useState({
-    phongBan: null,
-    trangThai: null,
+    unitName: null,  // Lọc theo tên phòng ban
+    isActive: null,  // Lọc theo trạng thái (true/false)
   });
+
   const [pagination, setPagination] = useState({
     current: 1,
-    pageSize: 5,
+    pageSize: 10,
     total: 0,
   });
 
+  // 1. Fetch dữ liệu gốc từ API
   const fetchData = useCallback(async () => {
     setLoading(true);
-    // Combine search text with advanced filters for the API call
-    const result = await getAllNhanVien(searchText);
-    if (result.success) {
-      let filteredData = result.data;
-
-      // Client-side filtering for advanced filters after getting search results
-      if (advancedFilters.phongBan) {
-        filteredData = filteredData.filter(item => item.phongBan === advancedFilters.phongBan);
+    try {
+      // Gọi API lấy tất cả nhân viên
+      const result = await getAllNhanVien();
+      if (result.success) {
+        // Xử lý dữ liệu trả về (hỗ trợ cả mảng trực tiếp hoặc object có items)
+        const rawData = Array.isArray(result.data) ? result.data : (result.data?.items || []);
+        setOriginalData(rawData);
+      } else {
+        message.error('Không thể tải dữ liệu nhân viên!');
       }
-      if (advancedFilters.trangThai) {
-        filteredData = filteredData.filter(item => item.trangThai === advancedFilters.trangThai);
-      }
-
-      setData(filteredData);
-      setPagination(prev => ({ ...prev, total: filteredData.length }));
-    } else {
-      message.error('Không thể tải dữ liệu nhân viên!');
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
-  }, [searchText, advancedFilters]);
+  }, []);
 
-  // Fetch data on component mount and when filters change
+  // 2. Initial Load
   useEffect(() => {
     fetchData();
   }, [fetchData]);
+
+  // 3. Logic Lọc & Tìm kiếm (Client-side Filtering)
+  // Mỗi khi originalData, searchText, hoặc advancedFilters thay đổi -> Tính toán lại displayData
+  useEffect(() => {
+    let result = [...originalData];
+
+    // A. Lọc theo tên (Search Text)
+    if (searchText) {
+      const lowerSearch = searchText.toLowerCase();
+      result = result.filter(item =>
+        (item.fullName && item.fullName.toLowerCase().includes(lowerSearch)) ||
+        (item.email && item.email.toLowerCase().includes(lowerSearch))
+      );
+    }
+
+    // B. Lọc theo Phòng ban (unitName)
+    if (advancedFilters.unitName) {
+      result = result.filter(item => item.unitName === advancedFilters.unitName);
+    }
+
+    // C. Lọc theo Trạng thái (isActive)
+    if (advancedFilters.isActive !== null) {
+      // advancedFilters.isActive sẽ là chuỗi "true"/"false" từ Select, cần so sánh đúng kiểu
+      const filterValue = advancedFilters.isActive === "true";
+      result = result.filter(item => item.isActive === filterValue);
+    }
+
+    setDisplayData(result);
+    setPagination(prev => ({ ...prev, total: result.length, current: 1 })); // Reset về trang 1 khi lọc
+  }, [originalData, searchText, advancedFilters]);
+
+
+  // --- Tạo danh sách Phòng ban động (Unique UnitNames) ---
+  // Giúp bộ lọc luôn có đúng các phòng ban đang có trong dữ liệu
+  const uniqueUnits = useMemo(() => {
+    const units = originalData.map(item => item.unitName).filter(Boolean);
+    return [...new Set(units)]; // Loại bỏ trùng lặp
+  }, [originalData]);
+
+
+  // --- Handlers ---
+
+  const handleSearch = (value) => {
+    setSearchText(value); // Trigger useEffect lọc lại dữ liệu
+  };
 
   const handleAdvancedFilterChange = (key, value) => {
     setAdvancedFilters(prev => ({ ...prev, [key]: value }));
   };
 
-  const handleResetAdvancedFilters = () => {
-    setAdvancedFilters({ phongBan: null, trangThai: null });
-    // Keep search text as is, only reset advanced filters
+  const handleResetFilters = () => {
+    setAdvancedFilters({ unitName: null, isActive: null });
+    setSearchText("");
+    setTempSearchText("");
   };
 
   const handleTableChange = (paginationConfig) => {
@@ -185,26 +218,29 @@ const NhanVienPage = () => {
     }));
   };
 
-  const handleAdd = () => {
-    navigate('/nhanvien/new');
-  };
+  const handleAdd = () => navigate('/nhanvien/new');
 
   const handleEdit = (record) => {
-    navigate(`/nhanvien/${record.id}/edit`);
+    // Lấy ID chính xác (userId hoặc id)
+    const id = record.userId;
+    navigate(`/nhanvien/edit/${id}`);
   };
 
   const handleDelete = (record) => {
+    const id = record.userId || record.id;
     Modal.confirm({
       title: "Xác nhận xóa",
-      content: `Bạn có chắc chắn muốn xóa nhân viên ${record.tenNhanVien}?`,
+      content: `Bạn có chắc chắn muốn xóa nhân viên ${record.fullName}?`,
       okText: "Xóa",
       okType: "danger",
       cancelText: "Hủy",
       async onOk() {
-        const result = await deleteNhanVien(record.id);
+        const result = await deleteNhanVien(id);
         if (result.success) {
-          fetchData();
           message.success("Xóa nhân viên thành công!");
+          fetchData(); // Reload lại dữ liệu gốc
+        } else {
+          message.error(result.error || "Xóa thất bại");
         }
       },
     });
@@ -212,26 +248,35 @@ const NhanVienPage = () => {
 
   return (
     <div style={{ padding: "24px" }}>
+      {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-        <h2 className="page-header-title" style={{ margin: 0 }}>Quản lý nhân viên</h2>
+        <h2 className="page-header-title" style={{ margin: 0, fontSize: '24px', fontWeight: 600 }}>Quản lý nhân viên</h2>
         <Space>
-          <Button type="primary" size="large" onClick={handleAdd}>
+          <Button type="primary" icon={<PlusOutlined />} size="large" onClick={handleAdd}>
             Thêm nhân viên
           </Button>
         </Space>
       </div>
 
-      {/* Search and Filter Section */}
-      <div className="dashboard-card" style={{ marginBottom: "20px", padding: '16px 24px' }}>
+      {/* Search and Filter Bar */}
+      <div className="dashboard-card" style={{ marginBottom: "20px", padding: '20px', background: '#fff', borderRadius: '8px' }}>
         <Row justify="space-between" align="middle" gutter={[16, 16]}>
-          <Col xs={24} sm={24} md={16} lg={18}>
+          <Col xs={24} md={16} lg={18}>
             <Input.Search
-              placeholder="Tìm kiếm nhân viên theo tên..."
+              placeholder="Tìm kiếm theo tên hoặc email..."
               allowClear
               size="large"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              onSearch={fetchData}
+              value={tempSearchText} // Bind vào state tạm
+              onChange={(e) => {
+                const value = e.target.value;
+                setTempSearchText(value);
+                // Nếu xóa hết text -> Tự động kích hoạt tìm kiếm rỗng để reset
+                if (value === "") {
+                  handleSearch("");
+                }
+              }}
+              onSearch={handleSearch} // Chỉ lọc khi nhấn Enter hoặc icon Search
+              enterButton
               style={{ width: '100%' }}
             />
           </Col>
@@ -244,51 +289,51 @@ const NhanVienPage = () => {
             </Button>
           </Col>
         </Row>
+
         {showFilterBar && (
-          <div style={{ marginTop: '16px' }}>
+          <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid #f0f0f0' }}>
             <Space wrap>
+              {/* Lọc theo Phòng ban (Động) */}
               <Select
                 allowClear
                 placeholder="Lọc theo phòng ban"
-                value={advancedFilters.phongBan}
-                onChange={(value) => handleAdvancedFilterChange('phongBan', value)}
+                value={advancedFilters.unitName}
+                onChange={(value) => handleAdvancedFilterChange('unitName', value)}
                 style={{ width: 200 }}
               >
-                <Option value="IT">IT</Option>
-                <Option value="Marketing">Marketing</Option>
-                <Option value="HR">HR</Option>
-                <Option value="Sales">Sales</Option>
-                <Option value="Finance">Finance</Option>
+                {uniqueUnits.map(unit => (
+                  <Option key={unit} value={unit}>{unit}</Option>
+                ))}
               </Select>
 
+              {/* Lọc theo Trạng thái */}
               <Select
                 allowClear
                 placeholder="Lọc theo trạng thái"
-                value={advancedFilters.trangThai}
-                onChange={(value) => handleAdvancedFilterChange('trangThai', value)}
+                value={advancedFilters.isActive}
+                onChange={(value) => handleAdvancedFilterChange('isActive', value)}
                 style={{ width: 200 }}
               >
-                <Option value="Đang làm việc">Đang làm việc</Option>
-                <Option value="Nghỉ việc">Nghỉ việc</Option>
+                <Option value="true">Đang làm việc</Option>
+                <Option value="false">Nghỉ việc</Option>
               </Select>
 
-              <Button onClick={handleResetAdvancedFilters}>Làm mới</Button>
+              <Button onClick={handleResetFilters}>Làm mới</Button>
             </Space>
           </div>
         )}
       </div>
 
       {/* Table Section */}
-      <div className="data-table-card">
+      <div className="data-table-card" style={{ background: '#fff', padding: '20px', borderRadius: '8px' }}>
         <Table
-          size="small"
+          size="middle"
           tableLayout="fixed"
-          scroll={{ x: '100%' }}
+          scroll={{ x: 1000 }}
           columns={columns(handleEdit, handleDelete)}
-          dataSource={data}
-          rowKey="id"
+          dataSource={displayData}
+          rowKey={(record) => record.userId || record.id} // Ưu tiên userId
           loading={loading}
-          className="nhanvien-table fixed-height-table"
           pagination={{
             current: pagination.current,
             pageSize: pagination.pageSize,

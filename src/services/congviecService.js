@@ -61,6 +61,12 @@ export const getProgressSummary = async () => {
   }
 };
 
+export const getAllCongViec = async () => {
+  const res = await apiClient.get('/tasks/all')
+  return res.data.data;
+};
+
+
 // Lấy công việc theo ID
 export const getCongViecById = async (id) => {
   // --- MOCK API ---
@@ -73,7 +79,7 @@ export const getCongViecById = async (id) => {
   // --- REAL API ---
   console.log("🚀 [Real API] Calling real API: getCongViecById");
   try {
-    const response = await apiClient.get(`/congviec/${id}`);
+    const response = await apiClient.get(`/tasks/${id}`);
     return { success: true, data: response.data };
   } catch (error) {
     message.error('Không tìm thấy công việc!');

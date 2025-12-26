@@ -266,7 +266,7 @@ export const fetchCurrentUser = async () => {
     const roles = (user.roles || []).map(r => r.toLowerCase());
 
     const currentUser = {
-      id: user.id,
+      id: user.userId,
       fullname: user.fullName,
       username: user.username,
       email: user.email,

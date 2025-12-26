@@ -32,11 +32,11 @@ const { Sider } = Layout;
  */
 const MENU_ITEMS_CONFIG = [
   { key: '/', icon: <IoHomeOutline size={20} />, label: 'Tổng quan', roles: ['admin', 'manager', 'user'] },
-  { key: '/my-tasks', icon: <MdWorkOutline size={20} />, label: 'Công việc của tôi', roles: ['user'] },
-  { key: '/dashboard', icon: <FaTasks size={20} />, label: 'Quản lý công việc', roles: ['manager'] },
-  { key: '/approvals', icon: <MdOutlineAssignmentTurnedIn size={20} />, label: 'Phê duyệt báo cáo', roles: ['manager'] },
-  { key: '/nhanvien', icon: <HiOutlineUsers size={20} />, label: 'Người dùng', roles: ['admin'] },
-  { key: '/units', icon: <BiBuildings size={20} />, label: 'Đơn vị', roles: ['admin'] },
+  { key: '/my-tasks', icon: <MdWorkOutline size={20} />, label: 'Công việc của tôi', roles: ['admin', 'manager', 'user'] },
+  { key: '/dashboard', icon: <FaTasks size={20} />, label: 'Quản lý công việc', roles: ['admin', 'manager', 'user'] },
+  { key: '/approvals', icon: <MdOutlineAssignmentTurnedIn size={20} />, label: 'Phê duyệt báo cáo', roles: ['admin', 'manager', 'user'] },
+  { key: '/nhanvien', icon: <HiOutlineUsers size={20} />, label: 'Người dùng', roles: ['admin', 'manager', 'user'] },
+  { key: '/units', icon: <BiBuildings size={20} />, label: 'Đơn vị', roles: ['admin', 'manager', 'user'] },
 ];
 
 /**

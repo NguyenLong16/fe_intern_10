@@ -143,7 +143,7 @@ export const updateNhanVien = async (id, data) => {
     // --- Chế độ REAL API ---
     console.log("🚀 [Real API] Gọi API thật: updateNhanVien");
     try {
-        const response = await apiClient.put(`/nhanvien/${id}`, data);
+        const response = await apiClient.put(`/admin/update/${id}`, data);
         message.success('Cập nhật nhân viên thành công!');
         return { success: true, data: response.data };
     } catch (error) {
@@ -169,7 +169,7 @@ export const deleteNhanVien = async (id) => {
     // --- Chế độ REAL API ---
     console.log("🚀 [Real API] Gọi API thật: deleteNhanVien");
     try {
-        await apiClient.delete(`/nhanvien/${id}`);
+        await apiClient.delete(`/admin/${id}`);
         message.success('Xóa nhân viên thành công!');
         return { success: true };
     } catch (error) {
