@@ -1,0 +1,71 @@
+.task-detail-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 24px auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.task-detail-title {
+    margin: 0;
+    font-size: 28px;
+    color: #333;
+}
+
+.task-detail-section {
+    margin-bottom: 24px;
+}
+
+.task-detail-section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.task-detail-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #666;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.task-detail-label {
+    font-weight: 600;
+    color: #333;
+    display: block; /* Ensures label takes full width */
+    margin-bottom: 4px;
+}
+
+.task-detail-value {
+    color: #666;
+    font-size: 15px;
+}
+
+.task-detail-row {
+    margin-bottom: 16px;
+}
+
+.task-detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.task-detail-back-button {
+    margin-top: 30px;
+    text-align: center;
+}

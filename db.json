@@ -1,0 +1,758 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "fullname": "Quản Lý",
+      "username": "manager",
+      "email": "manager@example.com",
+      "password": "123456",
+      "role": "manager",
+      "createdAt": "2025-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "fullname": "Nhân Viên",
+      "username": "employee",
+      "email": "employee@example.com",
+      "password": "123456",
+      "role": "employee",
+      "createdAt": "2025-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "ce99",
+      "fullname": "Phạm Minh Khôi",
+      "username": "kilanthanh123",
+      "email": "bebiumcc123@gmail.com",
+      "password": "123456",
+      "role": "employee",
+      "isActive": true,
+      "createdAt": "2025-12-09T02:35:34.193Z"
+    },
+    {
+      "id": "admin-01",
+      "fullname": "Quản trị viên",
+      "username": "admin",
+      "email": "admin@example.com",
+      "password": "123456",
+      "role": "admin",
+      "isActive": true,
+      "createdAt": "2025-12-09T04:00:00.000Z"
+    },
+    {
+      "id": "80da",
+      "fullname": "Regnsdv",
+      "username": "vsvsvgbdsd",
+      "email": "11employee@example.com",
+      "password": "123456",
+      "role": "employee",
+      "isActive": true,
+      "createdAt": "2025-12-16T03:51:30.692Z"
+    }
+  ],
+  "nhanvien": [
+    {
+      "id": "1",
+      "tenNhanVien": "Nguyễn Văn A",
+      "email": "nguyenvana@example.com",
+      "phongBan": "IT",
+      "chucVu": "Developer",
+      "soDienThoai": "0901234567",
+      "trangThai": "Đang làm việc"
+    },
+    {
+      "id": "2",
+      "tenNhanVien": "Trần Thị B",
+      "email": "tranthib@example.com",
+      "phongBan": "Marketing",
+      "chucVu": "Marketing Manager",
+      "soDienThoai": "0902345678",
+      "trangThai": "Đang làm việc"
+    },
+    {
+      "id": "3",
+      "tenNhanVien": "Lê Văn C",
+      "email": "levanc@example.com",
+      "phongBan": "HR",
+      "chucVu": "HR Specialist",
+      "soDienThoai": "0903456789",
+      "trangThai": "Nghỉ việc"
+    },
+    {
+      "id": "4",
+      "tenNhanVien": "Phạm Thị D",
+      "email": "phamthid@example.com",
+      "phongBan": "Sales",
+      "chucVu": "Sales Executive",
+      "soDienThoai": "0904567890",
+      "trangThai": "Đang làm việc"
+    },
+    {
+      "id": "626f",
+      "tenNhanVien": "Phạm Minh Khôi",
+      "email": "phamminhkhoi804@gmail.com",
+      "phongBan": "IT",
+      "chucVu": "Developer",
+      "soDienThoai": "0985841741",
+      "trangThai": "Đang làm việc"
+    }
+  ],
+  "congviec": [
+    {
+      "tenCongViec": "Phát triển tính năng đăng nhập",
+      "moTa": "",
+      "nhanVien": "Nguyễn Văn A",
+      "nhanVienId": "",
+      "ngayBatDau": "2025-12-02",
+      "ngayKetThuc": "2025-12-05",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 0,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "tenCongViec": "Thiết kế giao diện Dashboard",
+      "moTa": "Tạo giao diện tổng quan với biểu đồ thống kê",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-11-28",
+      "ngayKetThuc": "2025-12-05",
+      "trangThai": "Hoàn thành",
+      "doUuTien": "Trung bình",
+      "tienDo": 100
+    },
+    {
+      "id": "3",
+      "tenCongViec": "Chiến dịch Marketing Q4",
+      "moTa": "Lên kế hoạch và triển khai chiến dịch marketing quý 4",
+      "nhanVienId": "2",
+      "nhanVien": "Trần Thị B",
+      "ngayBatDau": "2025-12-01",
+      "ngayKetThuc": "2025-12-31",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 35
+    },
+    {
+      "id": "4",
+      "tenCongViec": "Tuyển dụng Developer",
+      "moTa": "Tìm kiếm và phỏng vấn ứng viên cho vị trí Senior Developer",
+      "nhanVienId": "3",
+      "nhanVien": "Lê Văn C",
+      "ngayBatDau": "2025-11-25",
+      "ngayKetThuc": "2025-12-15",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 70
+    },
+    {
+      "id": "5",
+      "tenCongViec": "Báo cáo doanh số tháng 11",
+      "moTa": "Tổng hợp và phân tích báo cáo doanh số tháng 11",
+      "nhanVienId": "4",
+      "nhanVien": "Phạm Thị D",
+      "ngayBatDau": "2025-11-20",
+      "ngayKetThuc": "2025-11-30",
+      "trangThai": "Hoàn thành",
+      "doUuTien": "Trung bình",
+      "tienDo": 100
+    },
+    {
+      "id": "6",
+      "tenCongViec": "Kiểm thử hệ thống",
+      "moTa": "Thực hiện kiểm thử toàn bộ tính năng của hệ thống",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-12-05",
+      "ngayKetThuc": "2025-12-12",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Cao",
+      "tienDo": 0
+    },
+    {
+      "id": "7",
+      "tenCongViec": "Tối ưu SEO website",
+      "moTa": "Cải thiện SEO cho website công ty",
+      "nhanVienId": "2",
+      "nhanVien": "Trần Thị B",
+      "ngayBatDau": "2025-12-03",
+      "ngayKetThuc": "2025-12-20",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Trung bình",
+      "tienDo": 25
+    },
+    {
+      "id": "8",
+      "tenCongViec": "Đào tạo nhân viên mới",
+      "moTa": "Tổ chức chương trình đào tạo cho nhân viên mới",
+      "nhanVienId": "3",
+      "nhanVien": "Lê Văn C",
+      "ngayBatDau": "2025-12-10",
+      "ngayKetThuc": "2025-12-25",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Thấp",
+      "tienDo": 0
+    },
+    {
+      "id": "9",
+      "tenCongViec": "Gặp gỡ khách hàng tiềm năng",
+      "moTa": "Sắp xếp và tham gia các cuộc họp với khách hàng tiềm năng",
+      "nhanVienId": "4",
+      "nhanVien": "Phạm Thị D",
+      "ngayBatDau": "2025-12-02",
+      "ngayKetThuc": "2025-12-08",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 50
+    },
+    {
+      "id": "10",
+      "tenCongViec": "Cập nhật tài liệu API",
+      "moTa": "Viết và cập nhật tài liệu API cho hệ thống",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-11-28",
+      "ngayKetThuc": "2025-12-03",
+      "trangThai": "Hoàn thành",
+      "doUuTien": "Thấp",
+      "tienDo": 100
+    },
+    {
+      "id": "11",
+      "tenCongViec": "Phát triển mobile app",
+      "moTa": "Xây dựng ứng dụng mobile cho hệ thống quản lý",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-12-15",
+      "ngayKetThuc": "2026-02-28",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Cao",
+      "tienDo": 0
+    },
+    {
+      "id": "12",
+      "tenCongViec": "Setup CI/CD pipeline",
+      "moTa": "Thiết lập quy trình tự động hóa build và deploy",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-12-08",
+      "ngayKetThuc": "2025-12-15",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Trung bình",
+      "tienDo": 40
+    },
+    {
+      "id": "13",
+      "tenCongViec": "Viết content blog tháng 12",
+      "moTa": "Sáng tạo và đăng tải 10 bài viết blog chất lượng",
+      "nhanVienId": "2",
+      "nhanVien": "Trần Thị B",
+      "ngayBatDau": "2025-12-01",
+      "ngayKetThuc": "2025-12-30",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Trung bình",
+      "tienDo": 30
+    },
+    {
+      "id": "14",
+      "tenCongViec": "Chạy quảng cáo Facebook Ads",
+      "moTa": "Thiết lập và quản lý chiến dịch quảng cáo Facebook",
+      "nhanVienId": "2",
+      "nhanVien": "Trần Thị B",
+      "ngayBatDau": "2025-11-28",
+      "ngayKetThuc": "2025-12-10",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 65
+    },
+    {
+      "id": "15",
+      "tenCongViec": "Phân tích đối thủ cạnh tranh",
+      "moTa": "Nghiên cứu và phân tích chiến lược của đối thủ",
+      "nhanVienId": "2",
+      "nhanVien": "Trần Thị B",
+      "ngayBatDau": "2025-12-05",
+      "ngayKetThuc": "2025-12-12",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Thấp",
+      "tienDo": 0
+    },
+    {
+      "id": "16",
+      "tenCongViec": "Xây dựng chính sách lương thưởng",
+      "moTa": "Thiết kế hệ thống đánh giá và thưởng cho nhân viên",
+      "nhanVienId": "3",
+      "nhanVien": "Lê Văn C",
+      "ngayBatDau": "2025-11-20",
+      "ngayKetThuc": "2025-12-20",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 55
+    },
+    {
+      "id": "17",
+      "tenCongViec": "Tổ chức team building Q4",
+      "moTa": "Lên kế hoạch và tổ chức sự kiện team building cuối năm",
+      "nhanVienId": "3",
+      "nhanVien": "Lê Văn C",
+      "ngayBatDau": "2025-12-01",
+      "ngayKetThuc": "2025-12-22",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Trung bình",
+      "tienDo": 45
+    },
+    {
+      "id": "18",
+      "tenCongViec": "Đánh giá hiệu suất nhân viên",
+      "moTa": "Thực hiện đánh giá KPI quý 4 cho toàn bộ nhân viên",
+      "nhanVienId": "3",
+      "nhanVien": "Lê Văn C",
+      "ngayBatDau": "2025-12-10",
+      "ngayKetThuc": "2025-12-28",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Cao",
+      "tienDo": 0
+    },
+    {
+      "id": "19",
+      "tenCongViec": "Tìm kiếm đối tác mới",
+      "moTa": "Tiếp cận và đàm phán với các đối tác tiềm năng",
+      "nhanVienId": "4",
+      "nhanVien": "Phạm Thị D",
+      "ngayBatDau": "2025-11-25",
+      "ngayKetThuc": "2025-12-15",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 75
+    },
+    {
+      "id": "20",
+      "tenCongViec": "Lập kế hoạch kinh doanh 2026",
+      "moTa": "Xây dựng chiến lược và mục tiêu kinh doanh năm tới",
+      "nhanVienId": "4",
+      "nhanVien": "Phạm Thị D",
+      "ngayBatDau": "2025-12-01",
+      "ngayKetThuc": "2025-12-30",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Cao",
+      "tienDo": 40
+    },
+    {
+      "id": "21",
+      "tenCongViec": "Đào tạo kỹ năng bán hàng",
+      "moTa": "Tổ chức khóa đào tạo kỹ năng bán hàng cho team Sales",
+      "nhanVienId": "4",
+      "nhanVien": "Phạm Thị D",
+      "ngayBatDau": "2025-12-05",
+      "ngayKetThuc": "2025-12-12",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Trung bình",
+      "tienDo": 0
+    },
+    {
+      "id": "22",
+      "tenCongViec": "Sửa lỗi hệ thống thanh toán",
+      "moTa": "Fix các bug trong module thanh toán online",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-12-02",
+      "ngayKetThuc": "2025-12-04",
+      "trangThai": "Hoàn thành",
+      "doUuTien": "Cao",
+      "tienDo": 100
+    },
+    {
+      "id": "23",
+      "tenCongViec": "Tối ưu hiệu năng database",
+      "moTa": "Cải thiện tốc độ truy vấn và xử lý dữ liệu",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-12-06",
+      "ngayKetThuc": "2025-12-13",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Trung bình",
+      "tienDo": 35
+    },
+    {
+      "id": "24",
+      "tenCongViec": "Thiết kế email marketing template",
+      "moTa": "Tạo các mẫu email marketing chuyên nghiệp",
+      "nhanVienId": "2",
+      "nhanVien": "Trần Thị B",
+      "ngayBatDau": "2025-11-28",
+      "ngayKetThuc": "2025-12-05",
+      "trangThai": "Hoàn thành",
+      "doUuTien": "Thấp",
+      "tienDo": 100
+    },
+    {
+      "id": "25",
+      "tenCongViec": "Cập nhật employee handbook",
+      "moTa": "Sửa đổi và cập nhật sổ tay nhân viên phiên bản mới",
+      "nhanVienId": "3",
+      "nhanVien": "Lê Văn C",
+      "ngayBatDau": "2025-12-03",
+      "ngayKetThuc": "2025-12-17",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Thấp",
+      "tienDo": 20
+    },
+    {
+      "id": "26",
+      "tenCongViec": "Phân tích chỉ số ROI",
+      "moTa": "Đánh giá hiệu quả đầu tư của các chiến dịch marketing",
+      "nhanVienId": "4",
+      "nhanVien": "Phạm Thị D",
+      "ngayBatDau": "2025-12-01",
+      "ngayKetThuc": "2025-12-07",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Trung bình",
+      "tienDo": 60
+    },
+    {
+      "id": "27",
+      "tenCongViec": "Backup dữ liệu hệ thống",
+      "moTa": "Thực hiện sao lưu toàn bộ dữ liệu quan trọng",
+      "nhanVienId": "1",
+      "nhanVien": "Nguyễn Văn A",
+      "ngayBatDau": "2025-11-30",
+      "ngayKetThuc": "2025-12-01",
+      "trangThai": "Hoàn thành",
+      "doUuTien": "Cao",
+      "tienDo": 100
+    },
+    {
+      "id": "28",
+      "tenCongViec": "Triển khai chương trình loyalty",
+      "moTa": "Xây dựng và ra mắt chương trình khách hàng thân thiết",
+      "nhanVienId": "2",
+      "nhanVien": "Trần Thị B",
+      "ngayBatDau": "2025-12-10",
+      "ngayKetThuc": "2026-01-15",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Cao",
+      "tienDo": 0
+    },
+    {
+      "id": "29",
+      "tenCongViec": "Phỏng vấn ứng viên Marketing",
+      "moTa": "Tuyển dụng 2 vị trí Marketing Executive",
+      "nhanVienId": "3",
+      "nhanVien": "Lê Văn C",
+      "ngayBatDau": "2025-12-08",
+      "ngayKetThuc": "2025-12-20",
+      "trangThai": "Đang thực hiện",
+      "doUuTien": "Trung bình",
+      "tienDo": 50
+    },
+    {
+      "id": "30",
+      "tenCongViec": "Báo cáo tổng kết quý 4",
+      "moTa": "Tổng hợp và trình bày báo cáo kinh doanh quý 4",
+      "nhanVienId": "4",
+      "nhanVien": "Phạm Thị D",
+      "ngayBatDau": "2025-12-20",
+      "ngayKetThuc": "2025-12-31",
+      "trangThai": "Chưa bắt đầu",
+      "doUuTien": "Cao",
+      "tienDo": 0
+    }
+  ],
+  "duan": [
+    {
+      "id": "1",
+      "tenDuAn": "Hệ thống quản lý nhân sự",
+      "moTa": "Xây dựng hệ thống quản lý nhân sự toàn diện",
+      "nguoiQuanLy": "Quản Lý",
+      "ngayBatDau": "2025-11-01",
+      "ngayKetThuc": "2026-02-28",
+      "trangThai": "Đang thực hiện",
+      "nganSach": 500000000,
+      "chiPhiDaSuDung": 150000000,
+      "thanhVien": [
+        "1",
+        "3"
+      ],
+      "tienDo": 40
+    },
+    {
+      "id": "2",
+      "tenDuAn": "Website thương mại điện tử",
+      "moTa": "Phát triển website bán hàng online",
+      "nguoiQuanLy": "Quản Lý",
+      "ngayBatDau": "2025-10-15",
+      "ngayKetThuc": "2026-01-15",
+      "trangThai": "Đang thực hiện",
+      "nganSach": 800000000,
+      "chiPhiDaSuDung": 320000000,
+      "thanhVien": [
+        "1",
+        "2"
+      ],
+      "tienDo": 55
+    },
+    {
+      "id": "3",
+      "tenDuAn": "Chiến dịch Brand Marketing 2025",
+      "moTa": "Xây dựng và triển khai chiến dịch marketing năm 2025",
+      "nguoiQuanLy": "Trần Thị B",
+      "ngayBatDau": "2025-11-20",
+      "ngayKetThuc": "2025-12-31",
+      "trangThai": "Đang thực hiện",
+      "nganSach": 300000000,
+      "chiPhiDaSuDung": 100000000,
+      "thanhVien": [
+        "2"
+      ],
+      "tienDo": 30
+    },
+    {
+      "id": "4",
+      "tenDuAn": "App mobile quản lý công việc",
+      "moTa": "Phát triển ứng dụng mobile cho quản lý công việc",
+      "nguoiQuanLy": "Quản Lý",
+      "ngayBatDau": "2025-09-01",
+      "ngayKetThuc": "2025-11-30",
+      "trangThai": "Hoàn thành",
+      "nganSach": 600000000,
+      "chiPhiDaSuDung": 580000000,
+      "thanhVien": [
+        "1"
+      ],
+      "tienDo": 100
+    },
+    {
+      "id": "5",
+      "tenDuAn": "Mở rộng thị trường miền Nam",
+      "moTa": "Kế hoạch mở rộng kinh doanh tại khu vực miền Nam",
+      "nguoiQuanLy": "Phạm Thị D",
+      "ngayBatDau": "2026-01-01",
+      "ngayKetThuc": "2026-06-30",
+      "trangThai": "Chưa bắt đầu",
+      "nganSach": 1000000000,
+      "chiPhiDaSuDung": 0,
+      "thanhVien": [
+        "4"
+      ],
+      "tienDo": 0
+    }
+  ],
+  "thongke": {
+    "tuan": [
+      {
+        "name": "Tuần 1",
+        "IT": 12,
+        "Marketing": 8,
+        "Sales": 15,
+        "HR": 6
+      },
+      {
+        "name": "Tuần 2",
+        "IT": 18,
+        "Marketing": 12,
+        "Sales": 22,
+        "HR": 9
+      },
+      {
+        "name": "Tuần 3",
+        "IT": 15,
+        "Marketing": 14,
+        "Sales": 18,
+        "HR": 11
+      },
+      {
+        "name": "Tuần 4",
+        "IT": 20,
+        "Marketing": 16,
+        "Sales": 25,
+        "HR": 8
+      },
+      {
+        "name": "Tuần 5",
+        "IT": 22,
+        "Marketing": 18,
+        "Sales": 20,
+        "HR": 12
+      }
+    ],
+    "thang": [
+      {
+        "name": "Tháng 1",
+        "IT": 45,
+        "Marketing": 32,
+        "Sales": 58,
+        "HR": 28
+      },
+      {
+        "name": "Tháng 2",
+        "IT": 52,
+        "Marketing": 38,
+        "Sales": 65,
+        "HR": 35
+      },
+      {
+        "name": "Tháng 3",
+        "IT": 48,
+        "Marketing": 42,
+        "Sales": 60,
+        "HR": 40
+      },
+      {
+        "name": "Tháng 4",
+        "IT": 65,
+        "Marketing": 45,
+        "Sales": 72,
+        "HR": 38
+      },
+      {
+        "name": "Tháng 5",
+        "IT": 58,
+        "Marketing": 48,
+        "Sales": 68,
+        "HR": 42
+      },
+      {
+        "name": "Tháng 6",
+        "IT": 70,
+        "Marketing": 52,
+        "Sales": 78,
+        "HR": 45
+      }
+    ],
+    "nam": [
+      {
+        "name": "2021",
+        "IT": 180,
+        "Marketing": 145,
+        "Sales": 220,
+        "HR": 120
+      },
+      {
+        "name": "2022",
+        "IT": 235,
+        "Marketing": 180,
+        "Sales": 285,
+        "HR": 155
+      },
+      {
+        "name": "2023",
+        "IT": 290,
+        "Marketing": 225,
+        "Sales": 340,
+        "HR": 190
+      },
+      {
+        "name": "2024",
+        "IT": 345,
+        "Marketing": 275,
+        "Sales": 410,
+        "HR": 230
+      },
+      {
+        "name": "2025",
+        "IT": 320,
+        "Marketing": 260,
+        "Sales": 385,
+        "HR": 215
+      }
+    ]
+  },
+  "tiendo_phongban": [
+    {
+      "month": "T1",
+      "IT": 65,
+      "Marketing": 52,
+      "Sales": 48,
+      "HR": 58,
+      "id": "20d5"
+    },
+    {
+      "month": "T2",
+      "IT": 72,
+      "Marketing": 58,
+      "Sales": 55,
+      "HR": 62,
+      "id": "e9bb"
+    },
+    {
+      "month": "T3",
+      "IT": 68,
+      "Marketing": 65,
+      "Sales": 62,
+      "HR": 58,
+      "id": "fdec"
+    },
+    {
+      "month": "T4",
+      "IT": 78,
+      "Marketing": 72,
+      "Sales": 68,
+      "HR": 65,
+      "id": "677b"
+    },
+    {
+      "month": "T5",
+      "IT": 85,
+      "Marketing": 75,
+      "Sales": 75,
+      "HR": 70,
+      "id": "78cc"
+    },
+    {
+      "month": "T6",
+      "IT": 85,
+      "Marketing": 75,
+      "Sales": 75,
+      "HR": 70,
+      "id": "484f"
+    },
+    {
+      "month": "T7",
+      "IT": 85,
+      "Marketing": 75,
+      "Sales": 75,
+      "HR": 70,
+      "id": "7e1e"
+    },
+    {
+      "month": "T8",
+      "IT": 92,
+      "Marketing": 88,
+      "Sales": 85,
+      "HR": 82,
+      "id": "ba04"
+    },
+    {
+      "month": "T9",
+      "IT": 88,
+      "Marketing": 82,
+      "Sales": 90,
+      "HR": 78,
+      "id": "d144"
+    },
+    {
+      "month": "T10",
+      "IT": 95,
+      "Marketing": 85,
+      "Sales": 88,
+      "HR": 85,
+      "id": "aa84"
+    },
+    {
+      "month": "T11",
+      "IT": 90,
+      "Marketing": 88,
+      "Sales": 92,
+      "HR": 80,
+      "id": "87b9"
+    },
+    {
+      "month": "T12",
+      "IT": 85,
+      "Marketing": 80,
+      "Sales": 88,
+      "HR": 85,
+      "id": "508c"
+    }
+  ]
+}

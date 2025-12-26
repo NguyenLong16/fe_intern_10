@@ -1,0 +1,19 @@
+nvm install 18.20.4 / 20.19.0
+nvm use 18.20.4 / 20.19.0
+Remove-Item node_modules -Recurse -Force
+Remove-Item package-lock.json -Force
+npm cache clean --force
+npm install --legacy-peer-deps
+npm install cross-spawn@7.0.3
+npm start
+
+useContext dùng để lấy dữ liệu từ Context mà KHÔNG cần truyền props qua nhiều tầng component
+
+
+const DEPT_COLORS = useMemo(() => ({
+    'IT': '#f59e0b',
+    'Marketing': '#10b981',
+    'Sales': '#8b5cf6',
+    'HR': '#ef4444'
+  }), []);
+-> nên đổi để không bị cố định

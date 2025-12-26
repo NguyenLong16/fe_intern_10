@@ -1,0 +1,148 @@
+.home-hr-dashboard {
+  /* Prevent layout shifts during sidebar transitions */
+  position: relative;
+}
+
+.home-hr-dashboard .chart-card {
+  /* Prevent unnecessary repaints */
+  contain: layout paint;
+  isolation: isolate;
+}
+
+/* Optimize ResponsiveContainer during transitions */
+.home-hr-dashboard .recharts-responsive-container {
+  /* Disable transitions on chart containers */
+  transition: none !important;
+}
+
+/* CRITICAL: Freeze charts during sidebar transitions */
+.home-hr-dashboard.sidebar-transitioning .recharts-responsive-container {
+  /* NUCLEAR OPTION: Hide completely to prevent any rendering */
+  opacity: 0;
+  pointer-events: none;
+  /* Force browser to not calculate anything */
+  visibility: hidden;
+}
+
+/* Hide all cards during transition for maximum performance */
+.home-hr-dashboard.sidebar-transitioning .ant-card {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Disable chart interactions during transition */
+.home-hr-dashboard.sidebar-transitioning {
+  /* Block pointer events on dashboard */
+  pointer-events: none;
+  /* Prevent any user interaction */
+  user-select: none;
+}
+
+/* Smooth card animations */
+.home-hr-dashboard .ant-card {
+  transition: none !important;
+  /* Disable during sidebar collapse */
+}
+
+/* Todo list styling */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.todo-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  background-color: #fafafa;
+  transition: background-color 0.2s ease;
+}
+
+.todo-item:hover {
+  background-color: #f5f5f5;
+}
+
+.todo-item.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.todo-content {
+  flex: 1;
+}
+
+.todo-title {
+  margin: 0 0 4px 0;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.todo-time {
+  margin: 0;
+  font-size: 12px;
+  color: #999;
+}
+
+/* Chart card specific styling */
+.chart-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Progress info styling */
+.progress-info {
+  margin-bottom: 16px;
+}
+
+/* Pie legend styling */
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.legend-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.legend-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.legend-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Inline legend styling */
+.chart-legend-inline {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.legend-item-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
